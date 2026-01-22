@@ -1,0 +1,264 @@
+.my-bids-placed-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f7f7f7;
+}
+
+.my-bids-placed-content {
+  flex: 1;
+  padding: 40px 20px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.my-bids-placed-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 8px 0;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: #545454;
+  margin: 0;
+}
+
+.error-banner {
+  background-color: #fee;
+  color: #c33;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.loading-state,
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 18px;
+  color: #767676;
+}
+
+.empty-state p {
+  margin: 0 0 20px 0;
+}
+
+.browse-jobs-cta {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #000000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.browse-jobs-cta:hover {
+  background-color: #333333;
+}
+
+.bids-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.bid-card-placed {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bid-card-placed:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.bid-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.bid-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bid-amount-large {
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.bid-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.bid-status-badge.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.bid-status-badge.status-accepted {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.bid-status-badge.status-rejected {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.bid-id {
+  font-size: 13px;
+  color: #767676;
+  font-weight: 500;
+}
+
+.bid-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bid-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bid-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #545454;
+}
+
+.bid-value {
+  font-size: 14px;
+  color: #000000;
+  font-weight: 500;
+}
+
+.bid-message-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bid-message-text {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.5;
+  margin: 0;
+  padding: 10px;
+  background-color: #f8f8f8;
+  border-radius: 4px;
+  border-left: 3px solid #000000;
+}
+
+.bid-card-footer {
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.view-job-button {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #000000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-job-button:hover {
+  background-color: #333333;
+}
+
+.view-job-button:active {
+  transform: scale(0.98);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.pagination-button {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.pagination-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  font-size: 14px;
+  font-weight: 500;
+  color: #545454;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .bids-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+  }
+}

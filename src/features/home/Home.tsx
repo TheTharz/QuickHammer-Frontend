@@ -4,6 +4,7 @@ import { authService } from '../auth/services/authService';
 import { jobsService } from '../jobs/services/jobsService';
 import type { Job } from '../jobs/types/index';
 import JobCard from '../jobs/components/JobCard';
+import Navbar from '../../shared/components/Navbar';
 import './Home.css';
 
 const Home = () => {
@@ -33,28 +34,9 @@ const Home = () => {
     }
   };
 
-  const handleLogout = () => {
-    authService.logout();
-    navigate('/login', { replace: true });
-  };
-
   return (
     <div className="home-container">
-      <header className="home-header">
-        <h1 className="home-logo">QuickHammer</h1>
-        <div className="header-actions">
-          <button onClick={() => navigate('/create-job')} className="create-job-button">
-            + Create Job
-          </button>
-          <button onClick={() => navigate('/my-bids')} className="my-bids-button">
-            My Jobs & Bids
-          </button>
-          <span className="user-name">Welcome, {user?.firstName || 'User'}</span>
-          <button onClick={handleLogout} className="logout-button">
-            Logout
-          </button>
-        </div>
-      </header>
+      <Navbar />
 
       <main className="home-content">
         <div className="jobs-section">

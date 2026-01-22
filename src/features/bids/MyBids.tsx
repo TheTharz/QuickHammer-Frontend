@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { authService } from '../auth/services/authService';
 import { jobsService } from '../jobs/services/jobsService';
 import type { Job, Bid } from '../jobs/types/index';
+import Navbar from '../../shared/components/Navbar';
 import './MyBids.css';
 
 interface JobWithBids extends Job {
@@ -16,6 +17,7 @@ interface JobWithBids extends Job {
 const MyBids = () => {
   const navigate = useNavigate();
   const user = authService.getCurrentUser();
+  const [activeTab, setActiveTab] = useState<'created' | 'assigned'>('created');
   const [jobs, setJobs] = useState<JobWithBids[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -23,8 +25,12 @@ const MyBids = () => {
   const [totalPages, setTotalPages] = useState(0);
 
   useEffect(() => {
-    fetchMyJobs(currentPage);
-  }, [currentPage]);
+    if (activeTab === 'created') {
+      fetchMyJobs(currentPage);
+    } else {
+      fetchAssignedJobs(currentPage);
+    }
+  }, [currentPage, activeTab]);
 
   const fetchMyJobs = async (page: number) => {
     setLoading(true);
@@ -43,6 +49,28 @@ const MyBids = () => {
       setTotalPages(response.totalPages);
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to load jobs');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchAssignedJobs = async (page: number) => {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await jobsService.getJobsAssignedToMe({ page, size: 10 });
+      const jobsWithBids: JobWithBids[] = response.jobs.map(job => ({
+        ...job,
+        bids: [],
+        bidsLoading: false,
+        bidsPage: 0,
+        bidsTotalPages: 0,
+        showBids: false,
+      }));
+      setJobs(jobsWithBids);
+      setTotalPages(response.totalPages);
+    } catch (err: any) {
+      setError(err.response?.data?.message || 'Failed to load assigned jobs');
     } finally {
       setLoading(false);
     }
@@ -130,11 +158,6 @@ const MyBids = () => {
     }
   };
 
-  const handleLogout = () => {
-    authService.logout();
-    navigate('/login', { replace: true });
-  };
-
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', { 
@@ -160,32 +183,38 @@ const MyBids = () => {
 
   return (
     <div className="my-bids-container">
-      <header className="my-bids-header">
-        <h1 className="my-bids-logo">QuickHammer</h1>
-        <nav className="my-bids-nav">
-          <button onClick={() => navigate('/home')} className="nav-link">
-            Browse Jobs
-          </button>
-          <button onClick={() => navigate('/create-job')} className="nav-link">
-            Create Job
-          </button>
-          <button onClick={() => navigate('/my-bids')} className="nav-link active">
-            My Jobs & Bids
-          </button>
-        </nav>
-        <div className="header-actions">
-          <span className="user-name">Welcome, {user?.firstName || 'User'}</span>
-          <button onClick={handleLogout} className="logout-button">
-            Logout
-          </button>
-        </div>
-      </header>
+      <Navbar />
 
       <main className="my-bids-content">
         <div className="my-bids-section">
           <div className="section-header">
             <h2 className="section-title">My Jobs & Bids</h2>
-            <p className="section-subtitle">View all bids placed on your job postings</p>
+            <p className="section-subtitle">
+              {activeTab === 'created' 
+                ? 'View all bids placed on your job postings' 
+                : 'View jobs that have been assigned to you'}
+            </p>
+          </div>
+
+          <div className="tabs-container">
+            <button
+              className={`tab-button ${activeTab === 'created' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('created');
+                setCurrentPage(0);
+              }}
+            >
+              Jobs I Created
+            </button>
+            <button
+              className={`tab-button ${activeTab === 'assigned' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('assigned');
+                setCurrentPage(0);
+              }}
+            >
+              Jobs Assigned to Me
+            </button>
           </div>
 
           {error && <div className="error-banner">{error}</div>}
@@ -194,10 +223,16 @@ const MyBids = () => {
             <div className="loading-state">Loading your jobs...</div>
           ) : jobs.length === 0 ? (
             <div className="empty-state">
-              <p>You haven't created any jobs yet</p>
-              <button onClick={() => navigate('/create-job')} className="create-job-cta">
-                Create Your First Job
-              </button>
+              <p>
+                {activeTab === 'created' 
+                  ? "You haven't created any jobs yet" 
+                  : "No jobs have been assigned to you yet"}
+              </p>
+              {activeTab === 'created' && (
+                <button onClick={() => navigate('/create-job')} className="create-job-cta">
+                  Create Your First Job
+                </button>
+              )}
             </div>
           ) : (
             <>
@@ -216,12 +251,14 @@ const MyBids = () => {
                       </div>
                       <div className="job-item-actions">
                         <span className="job-item-budget">${job.budget.toFixed(2)}</span>
-                        <button
-                          onClick={() => toggleBids(job.jobId)}
-                          className="view-bids-button"
-                        >
-                          {job.showBids ? 'Hide Bids' : 'See Bids'}
-                        </button>
+                        {activeTab === 'created' && (
+                          <button
+                            onClick={() => toggleBids(job.jobId)}
+                            className="view-bids-button"
+                          >
+                            {job.showBids ? 'Hide Bids' : 'See Bids'}
+                          </button>
+                        )}
                       </div>
                     </div>
                     
@@ -230,7 +267,11 @@ const MyBids = () => {
                       <div className="job-stats">
                         <span className="job-date">Posted: {formatDate(job.createdAt)}</span>
                         {job.assignedToId && (
-                          <span className="job-assigned">Assigned to: #{job.assignedToId}</span>
+                          <span className="job-assigned">
+                            {activeTab === 'created' 
+                              ? `Assigned to: #${job.assignedToId}` 
+                              : 'Assigned to you'}
+                          </span>
                         )}
                         {job.agreedBidBudget && (
                           <span className="job-agreed-budget">Agreed: ${job.agreedBidBudget.toFixed(2)}</span>
@@ -238,7 +279,7 @@ const MyBids = () => {
                       </div>
                     </div>
 
-                    {job.showBids && (
+                    {activeTab === 'created' && job.showBids && (
                       <div className="bids-container">
                         {job.bidsLoading ? (
                           <div className="bids-loading">Loading bids...</div>

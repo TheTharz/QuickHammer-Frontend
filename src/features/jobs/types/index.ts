@@ -75,3 +75,20 @@ export interface GetBidsByJobParams {
   page?: number;
   size?: number;
 }
+
+export interface GetBidsParams {
+  page?: number;
+  size?: number;
+}
+
+export interface JobDetails {
+  jobId: number;
+  title: string;
+  description: string;
+  budget: number;
+  status: string;
+  category: string;
+  clientId: number;
+  createdAt: string;
+  updatedAt: string;
+}

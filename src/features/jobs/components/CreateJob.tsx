@@ -2,6 +2,7 @@ import { useState, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { jobsService } from '../services/jobsService';
 import { authService } from '../../auth/services/authService';
+import Navbar from '../../../shared/components/Navbar';
 import './CreateJob.css';
 
 const CreateJob = () => {
@@ -60,6 +61,7 @@ const CreateJob = () => {
 
   return (
     <div className="create-job-container">
+      <Navbar />
       <div className="create-job-card">
         <h2 className="create-job-title">Create New Job</h2>
         

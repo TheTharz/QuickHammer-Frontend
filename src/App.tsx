@@ -4,6 +4,7 @@ import Register from './features/auth/components/Register';
 import Home from './features/home/Home';
 import CreateJob from './features/jobs/components/CreateJob';
 import MyBids from './features/bids/MyBids';
+import MyBidsPlaced from './features/bids/MyBidsPlaced';
 import ProtectedRoute from './shared/components/ProtectedRoute';
 import { authService } from './features/auth/services/authService';
 
@@ -42,6 +43,14 @@ function App() {
           element={
             <ProtectedRoute>
               <MyBids />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-bids-placed"
+          element={
+            <ProtectedRoute>
+              <MyBidsPlaced />
             </ProtectedRoute>
           }
         />
